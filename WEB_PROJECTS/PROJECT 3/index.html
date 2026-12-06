@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basilico — Ristorante · Brera, Milano</title>
+<meta name="description" content="Basilico — a two-Michelin-star dining room in Brera, Milano. A seven-course meditation on fire, seasonality and restraint.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070707'/%3E%3Ctext x='32' y='45' font-family='Georgia' font-size='38' fill='%23D9A35F' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS v4 (browser engine) -->
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --color-ink:   #070707;
+    --color-gold:  #D9A35F;
+    --color-ember: #C97A2B;
+    --color-mist:  #BDBDBD;
+    --font-serif: "Playfair Display", Georgia, serif;
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  }
+</style>
+
+<!-- ============================================================
+     STYLES  (copy this block into css/style.css if splitting)
+============================================================ -->
+<style>
+  :root { color-scheme: dark; }
+  html { scroll-behavior: auto; }
+  body{
+    background:#070707; color:#fff;
+    font-family:"Inter",ui-sans-serif,system-ui,sans-serif;
+    font-weight:300; -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{ background:#D9A35F; color:#070707; }
+  ::-webkit-scrollbar{ width:9px; }
+  ::-webkit-scrollbar-track{ background:#070707; }
+  ::-webkit-scrollbar-thumb{ background:rgba(217,163,95,.25); border-radius:99px; }
+  ::-webkit-scrollbar-thumb:hover{ background:rgba(217,163,95,.45); }
+
+  .ic{ fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* ---------- Glass surfaces ---------- */
+  .glass{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.10);
+  }
+  .glass-strong{
+    background:rgba(13,12,11,.74);
+    backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
+    border:1px solid rgba(255,255,255,.10);
+  }
+  .glow{ box-shadow:0 0 30px rgba(217,163,95,.10); }
+
+  /* ---------- Eyebrow labels ---------- */
+  .eyebrow{ display:flex; align-items:center; gap:14px; font-size:11px; letter-spacing:.38em; text-transform:uppercase; color:#D9A35F; font-weight:400; }
+  .eyebrow::before{ content:""; width:42px; height:1px; background:rgba(217,163,95,.55); }
+  .eyebrow.center{ justify-content:center; }
+  .eyebrow.center::after{ content:""; width:42px; height:1px; background:rgba(217,163,95,.55); }
+
+  /* ---------- Headline line masks ---------- */
+  .hl-wrap{ display:block; overflow:hidden; padding-bottom:.12em; margin-bottom:-.12em; }
+  .hl{ display:block; }
+
+  /* ---------- Buttons ---------- */
+  .btn{ display:inline-flex; align-items:center; gap:10px; border-radius:999px; font-size:12px; letter-spacing:.22em; text-transform:uppercase; font-weight:400; padding:15px 30px; transition:all .45s cubic-bezier(.22,1,.36,1); }
+  .btn-gold{ background:#D9A35F; color:#070707; }
+  .btn-gold:hover{ background:#E7BC7F; transform:translateY(-2px); box-shadow:0 12px 34px rgba(217,163,95,.22); }
+  .btn-line{ border:1px solid rgba(255,255,255,.22); color:#fff; }
+  .btn-line:hover{ border-color:#D9A35F; color:#D9A35F; transform:translateY(-2px); }
+  .btn-nav{ padding:11px 24px; border:1px solid rgba(217,163,95,.55); color:#D9A35F; border-radius:999px; font-size:11px; letter-spacing:.22em; text-transform:uppercase; transition:all .4s ease; }
+  .btn-nav:hover{ background:#D9A35F; color:#070707; box-shadow:0 0 26px rgba(217,163,95,.25); }
+
+  /* ---------- Film grain ---------- */
+  .grain{
+    position:fixed; inset:0; z-index:250; pointer-events:none; opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- Custom cursor ---------- */
+  .cursor-dot,.cursor-ring{ display:none; }
+  @media (hover:hover) and (pointer:fine){
+    body, a, button, select, label{ cursor:none; }
+    input, textarea{ cursor:text; }
+    .cursor-dot{ display:block; width:6px; height:6px; border-radius:50%; background:#D9A35F; position:fixed; top:0; left:0; z-index:400; pointer-events:none; transform:translate(-50%,-50%); transition:opacity .3s; }
+    .cursor-ring{ display:block; width:36px; height:36px; border:1px solid rgba(217,163,95,.45); border-radius:50%; position:fixed; top:0; left:0; z-index:400; pointer-events:none; transform:translate(-50%,-50%); transition:width .35s ease, height .35s ease, border-color .35s ease, background .35s ease, opacity .3s; }
+    .cursor-ring.active{ width:60px; height:60px; border-color:rgba(217,163,95,.9); background:rgba(217,163,95,.06); }
+    .cursor-hidden{ opacity:0; }
+  }
+
+  /* ---------- Navbar ---------- */
+  #nav{ transition:background .5s ease, border-color .5s ease, backdrop-filter .5s ease; border-bottom:1px solid transparent; }
+  #nav.scrolled{ background:rgba(7,7,7,.72); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border-bottom-color:rgba(255,255,255,.06); }
+  .nav-link{ font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.72); transition:color .35s ease; position:relative; }
+  .nav-link::after{ content:""; position:absolute; left:0; bottom:-6px; width:0; height:1px; background:#D9A35F; transition:width .4s cubic-bezier(.22,1,.36,1); }
+  .nav-link:hover{ color:#D9A35F; } .nav-link:hover::after{ width:100%; }
+
+  /* ---------- Marquee ---------- */
+  .marquee-track{ display:flex; width:max-content; animation:marquee 34s linear infinite; }
+  @keyframes marquee{ to{ transform:translateX(-50%);} }
+  .dia{ width:6px; height:6px; background:rgba(217,163,95,.5); transform:rotate(45deg); flex:none; }
+
+  /* ---------- Rotating badge ---------- */
+  .spin-slow{ animation:spin 22s linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg);} }
+
+  /* ---------- Scroll cue ---------- */
+  .scroll-cue-line{ width:1px; height:56px; background:rgba(255,255,255,.12); position:relative; overflow:hidden; }
+  .scroll-cue-line::after{ content:""; position:absolute; left:0; top:-40%; width:100%; height:40%; background:linear-gradient(to bottom, transparent, #D9A35F); animation:cue 2.2s ease-in-out infinite; }
+  @keyframes cue{ 0%{ top:-40%; } 100%{ top:110%; } }
+
+  /* ---------- Dish cards ---------- */
+  .dish-card .dish-img{ transition:transform 1.4s cubic-bezier(.22,1,.36,1), filter .8s ease; }
+  .dish-card:hover .dish-img{ transform:scale(1.06); filter:brightness(1.08); }
+
+  /* ---------- Menu modal leaders ---------- */
+  .leader{ flex:1; border-bottom:1px dashed rgba(255,255,255,.16); margin:0 14px; transform:translateY(-5px); min-width:24px; }
+
+  /* ---------- Form fields ---------- */
+  .flabel{ display:block; font-size:10.5px; letter-spacing:.28em; text-transform:uppercase; color:#BDBDBD; margin-bottom:9px; }
+  .field{
+    width:100%; background:#121212; border:1px solid rgba(255,255,255,.08);
+    border-radius:12px; padding:14px 16px; font-size:14px; font-weight:300; color:#fff;
+    transition:border-color .3s ease, box-shadow .3s ease;
+  }
+  .field::placeholder{ color:rgba(189,189,189,.45); }
+  .field:focus{ outline:none; border-color:rgba(217,163,95,.65); box-shadow:0 0 0 3px rgba(217,163,95,.12); }
+  select.field{
+    appearance:none; -webkit-appearance:none; padding-right:42px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23D9A35F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");
+    background-repeat:no-repeat; background-position:right 15px center;
+  }
+  .field option{ background:#121212; color:#fff; }
+  input[type="date"].field::-webkit-calendar-picker-indicator{ filter:invert(.72) sepia(1) saturate(3.4) hue-rotate(-14deg); cursor:pointer; }
+  textarea.field{ resize:vertical; min-height:104px; }
+
+  /* ---------- Gallery ---------- */
+  .g-tile{ position:relative; overflow:hidden; border-radius:14px; border:1px solid rgba(255,255,255,.08); }
+  .g-tile img{ transition:transform 1.4s cubic-bezier(.22,1,.36,1); }
+  .g-tile:hover img{ transform:scale(1.07); }
+  .g-cap{
+    position:absolute; inset:auto 0 0 0; padding:40px 18px 16px;
+    background:linear-gradient(to top, rgba(7,7,7,.85), transparent);
+    font-size:11px; letter-spacing:.26em; text-transform:uppercase; color:#E7BC7F;
+    opacity:0; transform:translateY(10px); transition:all .6s cubic-bezier(.22,1,.36,1);
+  }
+  .g-tile:hover .g-cap{ opacity:1; transform:translateY(0); }
+
+  /* ---------- Testimonial dots ---------- */
+  .q-dot{ width:22px; height:2px; background:rgba(255,255,255,.18); transition:all .4s ease; border-radius:99px; }
+  .q-dot.on{ width:40px; background:#D9A35F; }
+
+  .q-arrow{ width:52px; height:52px; border-radius:999px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.14); color:#BDBDBD; transition:all .4s ease; }
+  .q-arrow:hover{ border-color:#D9A35F; color:#D9A35F; background:rgba(217,163,95,.06); }
+</style>
+</head>
+
+<body id="top" class="bg-ink text-white font-sans">
+
+<!-- SVG icon sprite -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 .8-3.6 2-5 .2 1.3.8 2.1 2 2.6C10.4 7 11 4.5 12 2z"/></symbol>
+  <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+  <symbol id="i-wine" viewBox="0 0 24 24"><path d="M8 22h8"/><path d="M7 10h10"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.5l2.85 6.13 6.65.77-4.92 4.55 1.32 6.55L12 17.15 6.1 20.5l1.32-6.55L2.5 9.4l6.65-.77L12 2.5z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+</svg>
+
+<!-- Cinematic film grain -->
+<div class="grain"></div>
+
+<!-- Custom cursor -->
+<div class="cursor-dot" id="cDot"></div>
+<div class="cursor-ring" id="cRing"></div>
+
+<!-- Preloader -->
+<div id="preloader" class="fixed inset-0 z-[300] bg-[#070707] flex items-center justify-center">
+  <div class="text-center px-6">
+    <div class="hl-wrap"><div id="pl-name" class="font-serif text-5xl md:text-7xl tracking-[0.06em]">Basilico</div></div>
+    <div class="mt-8 h-px w-44 mx-auto bg-white/10 overflow-hidden">
+      <div id="pl-bar" class="h-full w-full bg-gold origin-left scale-x-0"></div>
+    </div>
+    <div id="pl-sub" class="mt-5 text-[10px] tracking-[0.55em] uppercase text-mist/50">Ristorante · Brera · Milano</div>
+  </div>
+</div>
+
+<!-- Scroll progress -->
+<div class="fixed top-0 inset-x-0 h-px z-[110]"><div id="progressBar" class="h-full w-full bg-gold origin-left scale-x-0"></div></div>
+
+<!-- ============================================================ NAVBAR -->
+<header id="nav" class="fixed top-0 inset-x-0 z-[100]">
+  <div class="max-w-[1280px] mx-auto px-5 md:px-8 h-20 flex items-center justify-between relative">
+    <a href="#top" data-scroll class="flex items-center gap-2.5">
+      <svg class="ic w-5 h-5 text-gold"><use href="#i-leaf"/></svg>
+      <span class="font-serif text-2xl tracking-[0.08em]">Basilico</span>
+    </a>
+    <nav class="hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center gap-10">
+      <a href="#menu" data-scroll class="nav-link">Menu</a>
+      <a href="#about" data-scroll class="nav-link">About</a>
+      <a href="#tasting" data-scroll class="nav-link">Tasting</a>
+      <a href="#experience" data-scroll class="nav-link">Experience</a>
+      <a href="#gallery" data-scroll class="nav-link">Gallery</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="#reserve" data-scroll class="btn-nav hidden sm:inline-flex">Reserve Table</a>
+      <button id="hamburger" aria-label="Open menu" class="lg:hidden w-11 h-11 rounded-full glass flex items-center justify-center text-white">
+        <svg class="ic w-5 h-5"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu overlay -->
+<div id="mobileMenu" class="fixed inset-0 z-[220] hidden flex-col bg-[#070707]/95 backdrop-blur-2xl px-8 pt-6 pb-12">
+  <div class="flex items-center justify-between h-14">
+    <div class="flex items-center gap-2.5">
+      <svg class="ic w-5 h-5 text-gold"><use href="#i-leaf"/></svg>
+      <span class="font-serif text-2xl">Basilico</span>
+    </div>
+    <button id="mmClose" aria-label="Close menu" class="w-11 h-11 rounded-full glass flex items-center justify-center">
+      <svg class="ic w-5 h-5"><use href="#i-x"/></svg>
+    </button>
+  </div>
+  <nav id="mmLinks" class="flex-1 flex flex-col justify-center gap-7">
+    <a href="#menu" data-scroll class="font-serif text-4xl">Menu</a>
+    <a href="#about" data-scroll class="font-serif text-4xl">About</a>
+    <a href="#tasting" data-scroll class="font-serif text-4xl">Tasting</a>
+    <a href="#experience" data-scroll class="font-serif text-4xl">Experience</a>
+    <a href="#gallery" data-scroll class="font-serif text-4xl">Gallery</a>
+    <a href="#reserve" data-scroll class="font-serif text-4xl text-gold">Reserve a Table</a>
+  </nav>
+  <div class="text-[11px] tracking-[0.3em] uppercase text-mist/50">Via Fiori Chiari 12 · Brera, Milano</div>
+</div>
+
+<main class="max-w-[1280px] mx-auto">
+
+  <!-- ============================================================ HERO -->
+  <section id="hero" class="relative min-h-screen flex items-center overflow-hidden pt-28 pb-24">
+    <!-- Background image + vignettes -->
+    <div id="heroImgWrap" class="absolute inset-0 overflow-hidden">
+      <img id="heroImg" src="https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/restaurant_bg.png" alt="The Basilico dining room at dusk" class="hero-bg absolute left-0 -top-[8%] w-full h-[116%] object-cover opacity-90">
+    </div>
+    <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(120% 90% at 50% 42%, transparent 42%, rgba(7,7,7,.55) 78%, rgba(7,7,7,.92) 100%);"></div>
+    <div class="absolute inset-y-0 left-0 w-2/3 pointer-events-none bg-gradient-to-r from-[#070707]/60 to-transparent"></div>
+    <div class="absolute inset-x-0 bottom-0 h-44 pointer-events-none bg-gradient-to-t from-[#070707] to-transparent"></div>
+
+    <div class="relative w-full max-w-[1280px] mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-14 lg:gap-8 items-center">
+      <!-- Copy -->
+      <div class="lg:col-span-7">
+        <div class="hero-fade eyebrow">Two Michelin Stars — Milano</div>
+        <h1 class="font-serif font-medium mt-7 text-[44px] sm:text-[58px] lg:text-[66px] xl:text-[74px] leading-[1.05] tracking-[-0.01em]">
+          <span class="hl-wrap"><span class="hl">Crafting</span></span>
+          <span class="hl-wrap"><span class="hl bg-clip-text text-transparent bg-gradient-to-r from-[#E9C08A] via-[#D9A35F] to-[#C97A2B]">Exceptional</span></span>
+          <span class="hl-wrap"><span class="hl">Culinary Experiences</span></span>
+        </h1>
+        <p class="hero-fade mt-8 max-w-md text-mist font-light leading-relaxed">
+          A seven-course meditation on fire, seasonality and restraint — served nightly around an open ember kitchen in the heart of Brera.
+        </p>
+        <div class="hero-fade mt-10 flex flex-wrap items-center gap-4">
+          <a href="#reserve" data-scroll class="btn btn-gold">Reserve a Table <svg class="ic w-4 h-4"><use href="#i-arrow-r"/></svg></a>
+          <a href="#menu" data-scroll class="btn btn-line">Explore the Menu</a>
+        </div>
+        <div class="hero-fade mt-14 flex">
+          <div class="pr-8">
+            <div class="font-serif text-3xl text-gold">02</div>
+            <div class="mt-1.5 text-[10px] tracking-[0.28em] uppercase text-mist/70">Michelin Stars</div>
+          </div>
+          <div class="px-8 border-l border-white/10">
+            <div class="font-serif text-3xl text-gold">07</div>
+            <div class="mt-1.5 text-[10px] tracking-[0.28em] uppercase text-mist/70">Courses Nightly</div>
+          </div>
+          <div class="pl-8 border-l border-white/10">
+            <div class="font-serif text-3xl text-gold">400+</div>
+            <div class="mt-1.5 text-[10px] tracking-[0.28em] uppercase text-mist/70">Wine Labels</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating video card -->
+      <div class="lg:col-span-5" id="heroVideoWrap">
+        <div id="heroFloat" class="relative">
+          <div data-tilt>
+            <div class="tilt relative aspect-[4/5] max-w-[450px] w-full mx-auto rounded-2xl overflow-hidden border border-white/10 shadow-[0_0_60px_rgba(217,163,95,0.15)] will-change-transform">
+              <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover">
+                <source src="https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/hero_food_video.mp4" type="video/mp4">
+              </video>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#070707]/55 via-transparent to-[#070707]/10 pointer-events-none"></div>
+              <div class="absolute inset-x-4 bottom-4 glass rounded-xl px-4 py-3.5 flex items-center gap-3">
+                <svg class="ic w-4 h-4 text-gold flex-none"><use href="#i-flame"/></svg>
+                <div class="min-w-0">
+                  <div class="text-[9px] tracking-[0.32em] uppercase text-gold">Chef's Special</div>
+                  <div class="font-serif text-[15px] leading-tight truncate">Truffle Wagyu Ribeye</div>
+                </div>
+                <div class="ml-auto font-serif text-gold">€88</div>
+              </div>
+            </div>
+          </div>
+          <!-- Rotating seal -->
+          <div class="absolute -bottom-7 -left-4 md:-left-9 hidden sm:block w-28 h-28 md:w-32 md:h-32">
+            <div class="absolute inset-0 rounded-full bg-[#070707]/80 backdrop-blur-md border border-white/10 glow"></div>
+            <svg class="absolute inset-0 spin-slow" viewBox="0 0 120 120">
+              <defs><path id="ringPath" d="M60 60 m -45 0 a 45 45 0 1 1 90 0 a 45 45 0 1 1 -90 0"/></defs>
+              <text fill="#D9A35F" style="font-size:9.5px; letter-spacing:2.4px; font-family:Inter, sans-serif;">
+                <textPath href="#ringPath">BASILICO · MILANO · EST. 2009 ·</textPath>
+              </text>
+            </svg>
+            <svg class="ic w-5 h-5 text-gold absolute inset-0 m-auto"><use href="#i-leaf"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll cue -->
+    <div class="hero-fade absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3">
+      <span class="text-[9px] tracking-[0.45em] uppercase text-mist/60">Scroll</span>
+      <div class="scroll-cue-line"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ MARQUEE -->
+  <section class="border-y border-white/5 py-5 overflow-hidden">
+    <div class="marquee-track">
+      <div class="flex items-center gap-10 pr-10">
+        <span class="flex items-center gap-10 text-[11px] tracking-[0.4em] uppercase text-mist/70">Seasonal Tasting <span class="dia"></span></span>
+        <span class="flex items-center gap-10 text-[11px] tracking-[0.4em] uppercase text-mist/70">Wood-Fire Kitchen <span class="dia"></span></span>
+        <span class="flex items-center gap-10 text-[11px] tracking-[0.4em] uppercase text-mist/70">Handmade Pasta <span class="dia"></span></span>
+        <span class="flex items-center gap-10 text-[11px] tracking-[0.4em] uppercase text-mist/70">Rare Vintages <span class="dia"></span></span>
+        <span class="flex items-center gap-10 text-[11px] tracking-[0.4em] uppercase text-mist/70">Dry-Aged in House <span class="dia"></span></span>
+        <span class="flex items-center gap-10 text-[11px] tracking-[0.4em] uppercase text-mist/70">Two Michelin Stars <span class="dia"></span></span>
+      </div>
+      <div class="flex items-center gap-10 pr-10" aria-hidden="true">
+        <span class="flex items-center gap-10 text-[11px] tracking-[0.4em] uppercase text-mist/70">Seasonal Tasting <span class="dia"></span></span>
+        <span class="flex items-center gap-10 text-[11px] tracking-[0.4em] uppercase text-mist/70">Wood-Fire Kitchen <span class="dia"></span></span>
+        <span class="flex items-center gap-10 text-[11px] tracking-[0.4em] uppercase text-mist/70">Handmade Pasta <span class="dia"></span></span>
+        <span class="flex items-center gap-10 text-[11px] tracking-[0.4em] uppercase text-mist/70">Rare Vintages <span class="dia"></span></span>
+        <span class="flex items-center gap-10 text-[11px] tracking-[0.4em] uppercase text-mist/70">Dry-Aged in House <span class="dia"></span></span>
+        <span class="flex items-center gap-10 text-[11px] tracking-[0.4em] uppercase text-mist/70">Two Michelin Stars <span class="dia"></span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ FEATURED DISHES -->
+  <section id="menu" class="py-28 md:py-36">
+    <div class="px-5 md:px-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8" data-reveal>
+        <div>
+          <div class="eyebrow">The Menu</div>
+          <h2 class="font-serif font-medium text-4xl md:text-5xl lg:text-[54px] leading-[1.08] mt-5">
+            Signatures of <em class="italic text-gold">the House</em>
+          </h2>
+        </div>
+        <div class="md:pb-2">
+          <button id="openMenuBtn" class="btn btn-line">View Full Menu <svg class="ic w-4 h-4"><use href="#i-arrow-r"/></svg></button>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-16" data-reveal-group>
+        <!-- 01 -->
+        <article class="dish-card" data-tilt>
+          <div class="tilt will-change-transform">
+            <div class="glass rounded-2xl p-3 glow h-full transition-transform duration-500">
+              <div class="relative rounded-xl overflow-hidden aspect-[3/4]">
+                <img class="dish-img w-full h-full object-cover" src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?q=80&w=900&auto=format&fit=crop" alt="Truffle Tagliolini" loading="lazy">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10 pointer-events-none"></div>
+                <span class="absolute top-4 left-4 text-[10px] tracking-[0.3em] text-white/60">01</span>
+                <span class="absolute top-3.5 right-3.5 glass rounded-full px-3 py-1 text-[9px] tracking-[0.26em] uppercase text-gold">Signature</span>
+              </div>
+              <div class="px-3 pt-4 pb-3">
+                <div class="flex items-baseline justify-between gap-3">
+                  <h3 class="font-serif text-xl">Truffle Tagliolini</h3>
+                  <span class="font-serif text-lg text-gold">€48</span>
+                </div>
+                <p class="mt-2 text-[13px] font-light text-mist leading-relaxed">Hand-cut egg pasta, Alba black truffle, 36-month Parmigiano.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <!-- 02 -->
+        <article class="dish-card lg:mt-12" data-tilt>
+          <div class="tilt will-change-transform">
+            <div class="glass rounded-2xl p-3 glow h-full">
+              <div class="relative rounded-xl overflow-hidden aspect-[3/4]">
+                <img class="dish-img w-full h-full object-cover" src="https://images.unsplash.com/photo-1544148103-0773bf10d330?q=80&w=900&auto=format&fit=crop" alt="Scallop Crudo" loading="lazy">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10 pointer-events-none"></div>
+                <span class="absolute top-4 left-4 text-[10px] tracking-[0.3em] text-white/60">02</span>
+              </div>
+              <div class="px-3 pt-4 pb-3">
+                <div class="flex items-baseline justify-between gap-3">
+                  <h3 class="font-serif text-xl">Scallop Crudo</h3>
+                  <span class="font-serif text-lg text-gold">€34</span>
+                </div>
+                <p class="mt-2 text-[13px] font-light text-mist leading-relaxed">Hokkaido scallop, blood orange, olive-oil pearls, sea herbs.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <!-- 03 -->
+        <article class="dish-card" data-tilt>
+          <div class="tilt will-change-transform">
+            <div class="glass rounded-2xl p-3 glow h-full">
+              <div class="relative rounded-xl overflow-hidden aspect-[3/4]">
+                <img class="dish-img w-full h-full object-cover" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=900&auto=format&fit=crop" alt="Saffron Risotto" loading="lazy">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10 pointer-events-none"></div>
+                <span class="absolute top-4 left-4 text-[10px] tracking-[0.3em] text-white/60">03</span>
+                <span class="absolute top-3.5 right-3.5 glass rounded-full px-3 py-1 text-[9px] tracking-[0.26em] uppercase text-gold">Garden</span>
+              </div>
+              <div class="px-3 pt-4 pb-3">
+                <div class="flex items-baseline justify-between gap-3">
+                  <h3 class="font-serif text-xl">Saffron Risotto</h3>
+                  <span class="font-serif text-lg text-gold">€42</span>
+                </div>
+                <p class="mt-2 text-[13px] font-light text-mist leading-relaxed">Carnaroli rice, Persian saffron, brown butter, aged balsamic.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <!-- 04 -->
+        <article class="dish-card lg:mt-12" data-tilt>
+          <div class="tilt will-change-transform">
+            <div class="glass rounded-2xl p-3 glow h-full">
+              <div class="relative rounded-xl overflow-hidden aspect-[3/4]">
+                <img class="dish-img w-full h-full object-cover" src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=900&auto=format&fit=crop" alt="Charcoal Ribeye" loading="lazy">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10 pointer-events-none"></div>
+                <span class="absolute top-4 left-4 text-[10px] tracking-[0.3em] text-white/60">04</span>
+              </div>
+              <div class="px-3 pt-4 pb-3">
+                <div class="flex items-baseline justify-between gap-3">
+                  <h3 class="font-serif text-xl">Charcoal Ribeye</h3>
+                  <span class="font-serif text-lg text-gold">€76</span>
+                </div>
+                <p class="mt-2 text-[13px] font-light text-mist leading-relaxed">45-day dry-aged ribeye, ember-roasted shallot, bone-marrow jus.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ ABOUT -->
+  <section id="about" class="py-28 md:py-36 border-t border-white/5">
+    <div class="px-5 md:px-8 grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+      <div data-reveal>
+        <div class="eyebrow">The Chef</div>
+        <h2 class="font-serif font-medium text-4xl md:text-5xl lg:text-[52px] leading-[1.1] mt-5">
+          A Vision Written<br>in <em class="italic text-gold">Fire &amp; Season</em>
+        </h2>
+        <p class="mt-8 text-mist font-light leading-relaxed max-w-lg">
+          For Chef Alexander Thorne, cooking begins long before the kitchen — in the morning market at Ventimiglia, in the smoke of the wood fire, in the patience of a forty-five-day dry age. Trained in Lyon and San Sebastián, he arrived in Brera with a single conviction:
+        </p>
+        <p class="mt-5 text-mist font-light leading-relaxed max-w-lg">
+          that luxury is not abundance, but restraint — one perfect ingredient, met at the exact right moment, and never asked to be anything else.
+        </p>
+        <div class="mt-12">
+          <div class="font-serif italic text-4xl text-[#BDBDBD] opacity-80">Alexander Thorne</div>
+          <div class="mt-3 text-[10px] tracking-[0.32em] uppercase text-mist/60">Executive Chef &amp; Founder</div>
+        </div>
+      </div>
+
+      <div class="relative max-w-[520px] mx-auto w-full" data-reveal data-delay="0.15">
+        <div class="absolute -top-7 -right-4 w-28 h-28 rounded-full border border-gold/40 pointer-events-none"></div>
+        <div class="relative aspect-square rounded-full overflow-hidden border border-gold/25 shadow-[0_0_70px_rgba(217,163,95,0.14)]">
+          <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?q=80&w=1100&auto=format&fit=crop" alt="Chef Alexander Thorne at work" loading="lazy">
+        </div>
+        <div class="absolute -bottom-6 -left-2 md:-left-8 w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden border-4 border-[#070707] shadow-[0_0_40px_rgba(0,0,0,0.6)]">
+          <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?q=80&w=600&auto=format&fit=crop" alt="The ember kitchen" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ TASTING MENU -->
+  <section id="tasting" class="py-28 md:py-36 border-t border-white/5">
+    <div class="px-5 md:px-8">
+      <div class="text-center max-w-2xl mx-auto" data-reveal>
+        <div class="eyebrow center">The Experience</div>
+        <h2 class="font-serif font-medium text-4xl md:text-5xl lg:text-[54px] leading-[1.08] mt-5">
+          The Seven-Course <em class="italic text-gold">Tasting</em>
+        </h2>
+        <p class="mt-6 text-mist font-light leading-relaxed">
+          One menu, served nightly to the whole room — a single story told in three acts. €285 per guest · sommelier pairing +€140.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mt-16 items-start" data-reveal-group>
+        <!-- Act I -->
+        <div class="glass rounded-2xl p-8 md:p-9">
+          <div class="flex items-baseline justify-between">
+            <span class="font-serif text-5xl text-gold/25">I</span>
+            <span class="text-[10px] tracking-[0.3em] uppercase text-mist/60">Courses 1–3</span>
+          </div>
+          <h3 class="font-serif text-2xl mt-5">Garden &amp; Sea</h3>
+          <div class="mt-4">
+            <div class="py-4 border-b border-white/5">
+              <div class="font-serif text-lg">Amuse — Brioche &amp; Roe</div>
+              <div class="mt-1 text-[13px] font-light text-mist">warm brioche, whipped trout roe, chive blossom</div>
+            </div>
+            <div class="py-4 border-b border-white/5">
+              <div class="font-serif text-lg">Scallop Crudo</div>
+              <div class="mt-1 text-[13px] font-light text-mist">blood orange, olive-oil pearls, sea herbs</div>
+            </div>
+            <div class="py-4">
+              <div class="font-serif text-lg">Saffron Risotto</div>
+              <div class="mt-1 text-[13px] font-light text-mist">brown butter, aged balsamic</div>
+            </div>
+          </div>
+        </div>
+        <!-- Act II — elevated -->
+        <div class="relative rounded-2xl p-8 md:p-9 border border-gold/40 bg-gold/[0.06] backdrop-blur-md md:-mt-5 shadow-[0_0_50px_rgba(217,163,95,0.12)]">
+          <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#070707] border border-gold/50 rounded-full px-4 py-1.5 text-[9px] tracking-[0.28em] uppercase text-gold whitespace-nowrap">The Heart of the Table</span>
+          <div class="flex items-baseline justify-between">
+            <span class="font-serif text-5xl text-gold/30">II</span>
+            <span class="text-[10px] tracking-[0.3em] uppercase text-mist/60">Courses 4–5</span>
+          </div>
+          <h3 class="font-serif text-2xl mt-5 text-gold">Fire</h3>
+          <div class="mt-4">
+            <div class="py-4 border-b border-gold/10">
+              <div class="font-serif text-lg">Branzino al Sale</div>
+              <div class="mt-1 text-[13px] font-light text-mist">salt-baked whole, fennel, salmoriglio</div>
+            </div>
+            <div class="py-4">
+              <div class="font-serif text-lg">Truffle Wagyu Ribeye</div>
+              <div class="mt-1 text-[13px] font-light text-mist">A5 wagyu, Alba truffle, bone-marrow jus</div>
+            </div>
+          </div>
+          <p class="mt-2 text-[12px] font-light text-gold/80 italic">Finished at the pass, over dying embers, in front of the room.</p>
+        </div>
+        <!-- Act III -->
+        <div class="glass rounded-2xl p-8 md:p-9">
+          <div class="flex items-baseline justify-between">
+            <span class="font-serif text-5xl text-gold/25">III</span>
+            <span class="text-[10px] tracking-[0.3em] uppercase text-mist/60">Courses 6–7</span>
+          </div>
+          <h3 class="font-serif text-2xl mt-5">Sweet</h3>
+          <div class="mt-4">
+            <div class="py-4 border-b border-white/5">
+              <div class="font-serif text-lg">Chocolate &amp; Ember</div>
+              <div class="mt-1 text-[13px] font-light text-mist">smoked ganache, cocoa nib, olive oil</div>
+            </div>
+            <div class="py-4 border-b border-white/5">
+              <div class="font-serif text-lg">Basilico Soufflé</div>
+              <div class="mt-1 text-[13px] font-light text-mist">candied basil, lime, vanilla bean</div>
+            </div>
+            <div class="py-4">
+              <div class="font-serif text-lg">Petit Fours &amp; Digestif</div>
+              <div class="mt-1 text-[13px] font-light text-mist">courtesy of the house</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ IMMERSIVE EXPERIENCE -->
+  <section id="experience" class="py-28 md:py-36 border-t border-white/5">
+    <div class="px-5 md:px-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8" data-reveal>
+        <div>
+          <div class="eyebrow">The Room</div>
+          <h2 class="font-serif font-medium text-4xl md:text-5xl lg:text-[54px] leading-[1.08] mt-5">
+            An Evening <em class="italic text-gold">Beyond Dinner</em>
+          </h2>
+        </div>
+        <p class="max-w-sm text-mist font-light leading-relaxed md:pb-2 md:text-right">
+          Three rooms, one rhythm — the fire sets the pace of the whole evening.
+        </p>
+      </div>
+
+      <div id="expCard" class="relative rounded-3xl overflow-hidden mt-14 h-[80vh] min-h-[560px] border border-white/10" data-reveal>
+        <img id="expImg" class="absolute left-0 -top-[10%] w-full h-[120%] object-cover" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2000&auto=format&fit=crop" alt="The Basilico dining room by candlelight" loading="lazy">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#070707]/90 via-[#070707]/20 to-[#070707]/30 pointer-events-none"></div>
+        <div class="absolute inset-x-0 bottom-0 p-5 md:p-10">
+          <div class="glass-strong rounded-2xl p-7 md:p-10 grid md:grid-cols-3 gap-8 md:gap-0 md:divide-x md:divide-white/10">
+            <div class="md:px-8 md:first:pl-0">
+              <svg class="ic w-5 h-5 text-gold"><use href="#i-utensils"/></svg>
+              <h3 class="font-serif text-xl mt-4">The Dining Room</h3>
+              <p class="mt-2.5 text-[13px] font-light text-mist leading-relaxed">Forty seats around an open ember kitchen — no music, only fire and conversation.</p>
+            </div>
+            <div class="md:px-8">
+              <svg class="ic w-5 h-5 text-gold"><use href="#i-users"/></svg>
+              <h3 class="font-serif text-xl mt-4">Private Dining</h3>
+              <p class="mt-2.5 text-[13px] font-light text-mist leading-relaxed">The Cellar Room seats twelve behind a vault door, with its own chef's counter.</p>
+            </div>
+            <div class="md:px-8 md:last:pr-0">
+              <svg class="ic w-5 h-5 text-gold"><use href="#i-wine"/></svg>
+              <h3 class="font-serif text-xl mt-4">The Wine Cellar</h3>
+              <p class="mt-2.5 text-[13px] font-light text-mist leading-relaxed">Four hundred labels, from Barolo's old guard to grower Champagne.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ TESTIMONIALS -->
+  <section id="testimonials" class="py-28 md:py-36 border-t border-white/5">
+    <div class="px-5 md:px-8">
+      <div class="eyebrow center" data-reveal>Critics' Table</div>
+
+      <div class="relative max-w-3xl mx-auto text-center mt-14" data-reveal data-delay="0.1">
+        <div class="absolute -top-20 left-1/2 -translate-x-1/2 font-serif text-[150px] leading-none text-gold/15 select-none pointer-events-none">&ldquo;</div>
+        <div class="flex justify-center gap-1.5 text-gold">
+          <svg class="w-4 h-4"><use href="#i-star"/></svg><svg class="w-4 h-4"><use href="#i-star"/></svg><svg class="w-4 h-4"><use href="#i-star"/></svg><svg class="w-4 h-4"><use href="#i-star"/></svg><svg class="w-4 h-4"><use href="#i-star"/></svg>
+        </div>
+        <blockquote id="qText" class="font-serif italic text-2xl md:text-[30px] leading-snug mt-8 min-h-[170px] md:min-h-[150px] flex items-center justify-center"></blockquote>
+        <div class="mt-8">
+          <div id="qName" class="text-[12px] tracking-[0.28em] uppercase"></div>
+          <div id="qRole" class="mt-2 text-[10px] tracking-[0.24em] uppercase text-gold/80"></div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center gap-7 mt-12" data-reveal data-delay="0.15">
+        <button id="qPrev" class="q-arrow" aria-label="Previous quote"><svg class="ic w-4 h-4"><use href="#i-arrow-l"/></svg></button>
+        <div class="flex items-center gap-2.5" id="qDots">
+          <button class="q-dot on" aria-label="Quote 1"></button>
+          <button class="q-dot" aria-label="Quote 2"></button>
+          <button class="q-dot" aria-label="Quote 3"></button>
+        </div>
+        <button id="qNext" class="q-arrow" aria-label="Next quote"><svg class="ic w-4 h-4"><use href="#i-arrow-r"/></svg></button>
+      </div>
+      <div class="text-center mt-8 text-[11px] tracking-[0.3em] text-mist/50"><span id="qCount">01</span> / 03</div>
+    </div>
+  </section>
+
+  <!-- ============================================================ RESERVATIONS -->
+  <section id="reserve" class="py-28 md:py-36 border-t border-white/5 relative">
+    <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(640px 420px at 68% 45%, rgba(217,163,95,.10), transparent 70%);"></div>
+    <div class="px-5 md:px-8 relative">
+      <div data-reveal>
+        <div class="eyebrow">Reservations</div>
+        <h2 class="font-serif font-medium text-4xl md:text-5xl lg:text-[54px] leading-[1.08] mt-5">
+          Reserve Your <em class="italic text-gold">Evening</em>
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-14 mt-14 items-start">
+        <!-- Info -->
+        <div class="lg:col-span-2" data-reveal data-delay="0.1">
+          <p class="text-mist font-light leading-relaxed max-w-md">
+            Tables are released thirty days in advance at 10:00 CET. The room holds forty seats; the counter, six. We hold each table for the entire evening — it is yours for as long as the night asks.
+          </p>
+          <div class="mt-10 space-y-5">
+            <div class="flex items-start gap-4">
+              <svg class="ic w-4.5 h-4.5 w-[18px] h-[18px] text-gold mt-0.5"><use href="#i-clock"/></svg>
+              <div><div class="text-[10px] tracking-[0.3em] uppercase text-mist/60">Hours</div><div class="mt-1.5 font-light">Tuesday – Sunday · 18:30 — 23:30<br>Closed Mondays</div></div>
+            </div>
+            <div class="flex items-start gap-4">
+              <svg class="ic w-[18px] h-[18px] text-gold mt-0.5"><use href="#i-pin"/></svg>
+              <div><div class="text-[10px] tracking-[0.3em] uppercase text-mist/60">Address</div><div class="mt-1.5 font-light">Via Fiori Chiari 12, Brera — 20121 Milano</div></div>
+            </div>
+            <div class="flex items-start gap-4">
+              <svg class="ic w-[18px] h-[18px] text-gold mt-0.5"><use href="#i-phone"/></svg>
+              <div><div class="text-[10px] tracking-[0.3em] uppercase text-mist/60">Telephone</div><div class="mt-1.5 font-light">+39 02 8734 4120</div></div>
+            </div>
+            <div class="flex items-start gap-4">
+              <svg class="ic w-[18px] h-[18px] text-gold mt-0.5"><use href="#i-mail"/></svg>
+              <div><div class="text-[10px] tracking-[0.3em] uppercase text-mist/60">Email</div><div class="mt-1.5 font-light">tavoli@basilico.it</div></div>
+            </div>
+          </div>
+          <p class="mt-10 text-[12px] font-light text-mist/70 italic">Smart elegant. Jackets welcomed, never required.</p>
+        </div>
+
+        <!-- Form -->
+        <div class="lg:col-span-3 relative" data-reveal data-delay="0.18">
+          <div class="glass-strong rounded-2xl p-7 md:p-10 relative overflow-hidden">
+            <form id="resForm" class="grid sm:grid-cols-2 gap-5" novalidate>
+              <div>
+                <label class="flabel" for="rName">Name</label>
+                <input id="rName" class="field" type="text" placeholder="Your full name" required>
+              </div>
+              <div>
+                <label class="flabel" for="rDate">Date</label>
+                <input id="rDate" class="field" type="date" required>
+              </div>
+              <div>
+                <label class="flabel" for="rTime">Time</label>
+                <select id="rTime" class="field" required>
+                  <option value="" selected disabled>Select a time</option>
+                  <option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option>
+                  <option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option>
+                </select>
+              </div>
+              <div>
+                <label class="flabel" for="rGuests">Guests</label>
+                <select id="rGuests" class="field" required>
+                  <option value="" selected disabled>How many?</option>
+                  <option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option>
+                  <option>5 guests</option><option>6 guests</option><option>7 guests</option><option>8 guests</option>
+                  <option>9+ · Private dining</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="flabel" for="rNotes">Special Requests</label>
+                <textarea id="rNotes" class="field" placeholder="Allergies, celebrations, seating wishes…"></textarea>
+              </div>
+              <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center gap-5 mt-1">
+                <button type="submit" class="btn btn-gold">Confirm Reservation <svg class="ic w-4 h-4"><use href="#i-arrow-r"/></svg></button>
+                <p class="text-[12px] font-light text-mist/60">No card required — we simply ask that you call if plans change.</p>
+              </div>
+              <p id="rError" class="sm:col-span-2 text-[13px] text-ember hidden">Please complete your name, date, time and party size.</p>
+            </form>
+
+            <!-- Success state -->
+            <div id="resSuccess" class="hidden text-center py-10">
+              <div class="w-16 h-16 mx-auto rounded-full border border-gold/50 flex items-center justify-center glow">
+                <svg class="ic w-6 h-6 text-gold"><use href="#i-check"/></svg>
+              </div>
+              <h3 class="font-serif text-3xl mt-7">Grazie, <span id="resWho" class="text-gold">friend</span>.</h3>
+              <p class="mt-4 text-mist font-light leading-relaxed max-w-md mx-auto" id="resSummary"></p>
+              <button id="resAgain" class="btn btn-line mt-9">Make Another Request</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ GALLERY -->
+  <section id="gallery" class="py-28 md:py-36 border-t border-white/5">
+    <div class="px-5 md:px-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8" data-reveal>
+        <div>
+          <div class="eyebrow">Visual Story</div>
+          <h2 class="font-serif font-medium text-4xl md:text-5xl lg:text-[54px] leading-[1.08] mt-5">
+            The Room, the Fire, <em class="italic text-gold">the Table</em>
+          </h2>
+        </div>
+        <p class="max-w-sm text-mist font-light leading-relaxed md:pb-2 md:text-right">
+          Fragments of a service — from the morning market to the last petit four.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 auto-rows-[150px] md:auto-rows-[190px] gap-3 md:gap-4 mt-14 [grid-auto-flow:dense]" data-reveal-group>
+        <figure class="g-tile col-span-2 row-span-2"><img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1400&auto=format&fit=crop" alt="The main dining room" loading="lazy"><figcaption class="g-cap">The Main Room</figcaption></figure>
+        <figure class="g-tile"><img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=900&auto=format&fit=crop" alt="Plated course" loading="lazy"><figcaption class="g-cap">Course IV — Plating</figcaption></figure>
+        <figure class="g-tile row-span-2"><img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=900&auto=format&fit=crop" alt="Wine cellar" loading="lazy"><figcaption class="g-cap">The Wine Cellar</figcaption></figure>
+        <figure class="g-tile"><img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?q=80&w=900&auto=format&fit=crop" alt="Open fire cooking" loading="lazy"><figcaption class="g-cap">The Ember Kitchen</figcaption></figure>
+        <figure class="g-tile col-span-2"><img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?q=80&w=1400&auto=format&fit=crop" alt="Glasses set for service" loading="lazy"><figcaption class="g-cap">Bar Brera</figcaption></figure>
+        <figure class="g-tile"><img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?q=80&w=900&auto=format&fit=crop" alt="Pantry preparation" loading="lazy"><figcaption class="g-cap">Market Mornings</figcaption></figure>
+        <figure class="g-tile"><img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=900&auto=format&fit=crop" alt="The pass during service" loading="lazy"><figcaption class="g-cap">The Pass</figcaption></figure>
+        <figure class="g-tile col-span-2"><img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1400&auto=format&fit=crop" alt="Dishes ready for the table" loading="lazy"><figcaption class="g-cap">Family Table</figcaption></figure>
+        <figure class="g-tile col-span-2"><img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1400&auto=format&fit=crop" alt="Candlelit tables" loading="lazy"><figcaption class="g-cap">Service, Tonight</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ FOOTER -->
+  <footer id="contact" class="pt-24 pb-8 border-t border-white/5 relative overflow-hidden">
+    <div class="px-5 md:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-4">
+          <div class="flex items-center gap-2.5">
+            <svg class="ic w-5 h-5 text-gold"><use href="#i-leaf"/></svg>
+            <span class="font-serif text-2xl tracking-[0.08em]">Basilico</span>
+          </div>
+          <p class="mt-5 text-mist font-light leading-relaxed max-w-xs text-[14px]">
+            A two-Michelin-star dining room in Brera, Milano — one nightly tasting, told in three acts, around an open ember kitchen.
+          </p>
+          <div class="mt-7 flex gap-3">
+            <a href="#top" data-scroll aria-label="Instagram" class="w-11 h-11 rounded-full glass flex items-center justify-center text-mist hover:text-gold hover:border-gold/40 transition-colors duration-300"><svg class="ic w-4 h-4"><use href="#i-ig"/></svg></a>
+            <a href="#top" data-scroll aria-label="Facebook" class="w-11 h-11 rounded-full glass flex items-center justify-center text-mist hover:text-gold hover:border-gold/40 transition-colors duration-300"><svg class="ic w-4 h-4"><use href="#i-fb"/></svg></a>
+            <a href="#reserve" data-scroll aria-label="Email" class="w-11 h-11 rounded-full glass flex items-center justify-center text-mist hover:text-gold hover:border-gold/40 transition-colors duration-300"><svg class="ic w-4 h-4"><use href="#i-mail"/></svg></a>
+          </div>
+        </div>
+        <div class="lg:col-span-3">
+          <h5 class="text-[10px] tracking-[0.34em] uppercase text-gold">Find Us</h5>
+          <ul class="mt-6 space-y-3.5 text-[14px] font-light text-mist">
+            <li>Via Fiori Chiari 12<br>20121 Brera, Milano</li>
+            <li>+39 02 8734 4120</li>
+            <li>tavoli@basilico.it</li>
+          </ul>
+        </div>
+        <div class="lg:col-span-2">
+          <h5 class="text-[10px] tracking-[0.34em] uppercase text-gold">Hours</h5>
+          <ul class="mt-6 space-y-3.5 text-[14px] font-light text-mist">
+            <li>Tue – Sun<br>18:30 — 23:30</li>
+            <li class="text-mist/60">Monday · closed</li>
+          </ul>
+        </div>
+        <div class="lg:col-span-3">
+          <h5 class="text-[10px] tracking-[0.34em] uppercase text-gold">The Sunday Letter</h5>
+          <p class="mt-6 text-[14px] font-light text-mist leading-relaxed">One email a month — what the market gave us, and what the fire did with it.</p>
+          <form id="nlForm" class="mt-5 flex gap-2.5">
+            <input id="nlEmail" type="email" required placeholder="Your email" class="field flex-1">
+            <button type="submit" aria-label="Subscribe" class="flex-none w-[50px] h-[50px] rounded-xl bg-gold text-ink flex items-center justify-center hover:bg-[#E7BC7F] transition-colors duration-300">
+              <svg class="ic w-4 h-4"><use href="#i-arrow-r"/></svg>
+            </button>
+          </form>
+          <p id="nlDone" class="hidden mt-5 text-[13px] text-gold flex items-center gap-2"><svg class="ic w-4 h-4"><use href="#i-check"/></svg> Grazie — you're on the list.</p>
+        </div>
+      </div>
+
+      <div class="mt-16 pt-7 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] tracking-[0.14em] text-mist/50">
+        <div>© 2025 Basilico Ristorante · All rights reserved</div>
+        <button id="toTop" class="flex items-center gap-2 text-mist/60 hover:text-gold transition-colors duration-300 uppercase tracking-[0.24em]">
+          Back to top <svg class="ic w-3.5 h-3.5 -rotate-90"><use href="#i-arrow-r"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="wordmark" aria-hidden="true" class="font-serif leading-none text-center select-none pointer-events-none text-white/[0.04] text-[24vw] lg:text-[215px] mt-6 -mb-8 md:-mb-12">Basilico</div>
+  </footer>
+</main>
+
+<!-- ============================================================ FULL MENU MODAL -->
+<div id="menuModal" class="fixed inset-0 z-[200] hidden items-center justify-center p-4 md:p-8">
+  <div id="modalBackdrop" class="absolute inset-0 bg-[#070707]/70 backdrop-blur-md"></div>
+  <div id="modalPanel" class="glass-strong relative w-full max-w-4xl max-h-[86vh] overflow-y-auto rounded-3xl p-7 md:p-12" data-lenis-prevent>
+    <button id="closeMenuBtn" aria-label="Close menu" class="absolute top-5 right-5 md:top-7 md:right-7 w-11 h-11 rounded-full glass flex items-center justify-center text-white hover:text-gold hover:border-gold/40 transition-colors duration-300">
+      <svg class="ic w-4.5 h-4.5 w-[18px] h-[18px]"><use href="#i-x"/></svg>
+    </button>
+
+    <div class="m-item eyebrow">Basilico</div>
+    <h3 class="m-item font-serif font-medium text-4xl md:text-5xl mt-4">The Full <em class="italic text-gold">Menu</em></h3>
+    <p class="m-item mt-3 text-[13px] font-light text-mist">Winter edition · served Tuesday to Sunday, 18:30 — 23:30</p>
+
+    <div class="grid md:grid-cols-3 gap-10 md:gap-8 mt-10">
+      <div class="m-item">
+        <h4 class="text-[11px] tracking-[0.34em] uppercase text-gold">Starters</h4>
+        <div class="mt-5 space-y-5">
+          <div><div class="flex items-baseline"><span class="font-serif text-lg">Scallop Crudo</span><span class="leader"></span><span class="font-serif text-gold">34</span></div><p class="text-[12.5px] font-light text-mist mt-1">Hokkaido scallop, blood orange, sea herbs</p></div>
+          <div><div class="flex items-baseline"><span class="font-serif text-lg">Burrata &amp; Ember</span><span class="leader"></span><span class="font-serif text-gold">26</span></div><p class="text-[12.5px] font-light text-mist mt-1">charred leek, hazelnut, basil oil</p></div>
+          <div><div class="flex items-baseline"><span class="font-serif text-lg">Beef Tartare</span><span class="leader"></span><span class="font-serif text-gold">28</span></div><p class="text-[12.5px] font-light text-mist mt-1">smoked yolk, caper leaf, rye crisp</p></div>
+          <div><div class="flex items-baseline"><span class="font-serif text-lg">Pumpkin &amp; Saffron Soup</span><span class="leader"></span><span class="font-serif text-gold">22</span></div><p class="text-[12.5px] font-light text-mist mt-1">brown butter, crispy sage</p></div>
+        </div>
+      </div>
+      <div class="m-item">
+        <h4 class="text-[11px] tracking-[0.34em] uppercase text-gold">Mains</h4>
+        <div class="mt-5 space-y-5">
+          <div><div class="flex items-baseline"><span class="font-serif text-lg">Truffle Tagliolini</span><span class="leader"></span><span class="font-serif text-gold">48</span></div><p class="text-[12.5px] font-light text-mist mt-1">Alba truffle, 36-month Parmigiano</p></div>
+          <div><div class="flex items-baseline"><span class="font-serif text-lg">Saffron Risotto</span><span class="leader"></span><span class="font-serif text-gold">42</span></div><p class="text-[12.5px] font-light text-mist mt-1">brown butter, aged balsamic</p></div>
+          <div><div class="flex items-baseline"><span class="font-serif text-lg">Truffle Wagyu Ribeye</span><span class="leader"></span><span class="font-serif text-gold">88</span></div><p class="text-[12.5px] font-light text-mist mt-1">A5 wagyu, Alba truffle, bone-marrow jus</p></div>
+          <div><div class="flex items-baseline"><span class="font-serif text-lg">Branzino al Sale</span><span class="leader"></span><span class="font-serif text-gold">62</span></div><p class="text-[12.5px] font-light text-mist mt-1">salt-baked, fennel, salmoriglio</p></div>
+          <div><div class="flex items-baseline"><span class="font-serif text-lg">Duck, Cherry &amp; Pepper</span><span class="leader"></span><span class="font-serif text-gold">58</span></div><p class="text-[12.5px] font-light text-mist mt-1">braised leg, seared breast</p></div>
+        </div>
+      </div>
+      <div class="m-item">
+        <h4 class="text-[11px] tracking-[0.34em] uppercase text-gold">Desserts</h4>
+        <div class="mt-5 space-y-5">
+          <div><div class="flex items-baseline"><span class="font-serif text-lg">Basilico Soufflé</span><span class="leader"></span><span class="font-serif text-gold">24</span></div><p class="text-[12.5px] font-light text-mist mt-1">candied basil, lime, vanilla bean</p></div>
+          <div><div class="flex items-baseline"><span class="font-serif text-lg">Chocolate &amp; Ember</span><span class="leader"></span><span class="font-serif text-gold">22</span></div><p class="text-[12.5px] font-light text-mist mt-1">smoked ganache, cocoa nib, olive oil</p></div>
+          <div><div class="flex items-baseline"><span class="font-serif text-lg">Panna Cotta</span><span class="leader"></span><span class="font-serif text-gold">20</span></div><p class="text-[12.5px] font-light text-mist mt-1">macerated fig, almond praline</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-item mt-12 pt-7 border-t border-white/10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <p class="text-[13px] font-light text-mist">The full tasting — all three acts — <span class="text-gold font-serif">€285</span> per guest · sommelier pairing <span class="text-gold font-serif">+€140</span></p>
+      <a href="#reserve" data-scroll class="btn btn-gold !py-3.5 !px-6 !text-[11px]" id="modalReserve">Reserve <svg class="ic w-3.5 h-3.5"><use href="#i-arrow-r"/></svg></a>
+    </div>
+    <p class="m-item mt-5 text-[12px] font-light text-mist/60 italic">Please share any allergies when reserving — the menu evolves daily with the market.</p>
+  </div>
+</div>
+
+<!-- ============================================================ SCRIPTS (copy this block into js/main.js if splitting) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+(() => {
+  "use strict";
+  gsap.registerPlugin(ScrollTrigger);
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const $ = (s) => document.querySelector(s);
+
+  /* ------------------------------------------------ 1. LENIS SMOOTH SCROLL */
+  let lenis = null;
+  if (!reduced) {
+    lenis = new Lenis({ duration: 1.35, smoothWheel: true });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  const goTo = (sel) => {
+    const el = document.querySelector(sel);
+    if (!el) return;
+    if (lenis) lenis.scrollTo(el, { offset: -70, duration: 1.5 });
+    else el.scrollIntoView({ behavior: "smooth" });
+  };
+
+  /* ------------------------------------------------ 2. NAV STATE + PROGRESS BAR */
+  const nav = $("#nav"), bar = $("#progressBar");
+  const onScroll = () => {
+    const y = window.scrollY;
+    nav.classList.toggle("scrolled", y > 40);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ------------------------------------------------ 3. CUSTOM CURSOR */
+  if (finePointer) {
+    const dot = $("#cDot"), ring = $("#cRing");
+    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+    window.addEventListener("mousemove", (e) => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.left = mx + "px"; dot.style.top = my + "px";
+    });
+    gsap.ticker.add(() => {
+      rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+      ring.style.left = rx + "px"; ring.style.top = ry + "px";
+    });
+    const HOT = "a, button, [data-tilt], .q-dot";
+    document.addEventListener("mouseover", (e) => {
+      const t = e.target;
+      if (t.closest("input, textarea, select")) { dot.classList.add("cursor-hidden"); ring.classList.add("cursor-hidden"); ring.classList.remove("active"); return; }
+      if (t.closest(HOT)) ring.classList.add("active"); 
+    });
+    document.addEventListener("mouseout", (e) => {
+      const t = e.target;
+      if (t.closest("input, textarea, select")) { dot.classList.remove("cursor-hidden"); ring.classList.remove("cursor-hidden"); }
+      if (t.closest(HOT)) ring.classList.remove("active");
+    });
+  }
+
+  /* ------------------------------------------------ 4. PRELOADER + HERO INTRO */
+  const heroLines = gsap.utils.toArray(".hl");
+  const heroFades = gsap.utils.toArray(".hero-fade");
+
+  if (reduced) {
+    $("#preloader").remove();
+  } else {
+    gsap.set("#pl-name", { yPercent: 115 });
+    gsap.set(heroLines, { yPercent: 115 });
+    gsap.set(heroFades, { y: 26, opacity: 0 });
+    gsap.set("#heroVideoWrap", { y: 70, opacity: 0, scale: 0.95 });
+    gsap.set(".hero-bg", { scale: 1.15 });
+
+    const heroIntro = gsap.timeline()
+      .to(".hero-bg", { scale: 1, duration: 2.4, ease: "power3.out" }, 0)
+      .to(heroLines, { yPercent: 0, duration: 1.3, ease: "power4.out", stagger: 0.12 }, 0.1)
+      .to("#heroVideoWrap", { y: 0, opacity: 1, scale: 1, duration: 1.7, ease: "power3.out" }, 0.5)
+      .to(heroFades, { y: 0, opacity: 1, duration: 1.2, ease: "power3.out", stagger: 0.12 }, 0.65)
+      .add(() => {
+        // Continuous float on the video card
+        gsap.to("#heroFloat", { y: -16, duration: 2.8, ease: "sine.inOut", yoyo: true, repeat: -1 });
+      }, 1.6);
+
+    gsap.timeline()
+      .to("#pl-name", { yPercent: 0, duration: 1.1, ease: "power4.out" }, 0.15)
+      .to("#pl-bar", { scaleX: 1, duration: 1.5, ease: "power2.inOut" }, 0.35)
+      .fromTo("#pl-sub", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.8 }, 0.7)
+      .to("#preloader", { yPercent: -100, duration: 1.05, ease: "power4.inOut" }, 2.0)
+      .add(heroIntro, 2.25)
+      .set("#preloader", { display: "none" });
+  }
+
+  /* ------------------------------------------------ 5. HERO PARALLAX (scroll + mouse) */
+  if (!reduced) {
+    gsap.to("#heroImgWrap", {
+      yPercent: 9, ease: "none",
+      scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true }
+    });
+    if (finePointer) {
+      $("#hero").addEventListener("mousemove", (e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        const x = e.clientX / r.width - 0.5, y = e.clientY / r.height - 0.5;
+        gsap.to("#heroImg", { x: x * 18, y: y * 12, duration: 1.4, ease: "power2.out" });
+      });
+    }
+  }
+
+  /* ------------------------------------------------ 6. GENERIC SCROLL REVEALS */
+  if (!reduced) {
+    gsap.utils.toArray("[data-reveal]").forEach((el) => {
+      gsap.from(el, {
+        y: 55, opacity: 0, duration: 1.4, ease: "power3.out",
+        delay: parseFloat(el.dataset.delay || 0),
+        scrollTrigger: { trigger: el, start: "top 86%" }
+      });
+    });
+    gsap.utils.toArray("[data-reveal-group]").forEach((group) => {
+      gsap.from(group.children, {
+        y: 65, opacity: 0, duration: 1.3, ease: "power3.out", stagger: 0.12,
+        scrollTrigger: { trigger: group, start: "top 84%" }
+      });
+    });
+    // Immersive parallax image
+    gsap.fromTo("#expImg", { yPercent: -9 }, {
+      yPercent: 9, ease: "none",
+      scrollTrigger: { trigger: "#expCard", start: "top bottom", end: "bottom top", scrub: true }
+    });
+    // Giant footer wordmark
+    gsap.from("#wordmark", {
+      yPercent: 42, opacity: 0, duration: 1.8, ease: "power3.out",
+      scrollTrigger: { trigger: "#wordmark", start: "top 96%" }
+    });
+  }
+
+  /* ------------------------------------------------ 7. 3D TILT */
+  if (finePointer && !reduced) {
+    document.querySelectorAll("[data-tilt]").forEach((card) => {
+      const inner = card.querySelector(".tilt") || card;
+      card.addEventListener("mousemove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        gsap.to(inner, { rotateY: x * 7, rotateX: -y * 7, transformPerspective: 950, duration: 0.6, ease: "power2.out" });
+      });
+      card.addEventListener("mouseleave", () => {
+        gsap.to(inner, { rotateX: 0, rotateY: 0, duration: 1, ease: "power3.out" });
+      });
+    });
+  }
+
+  /* ------------------------------------------------ 8. FULL MENU MODAL */
+  const modal = $("#menuModal"), backdrop = $("#modalBackdrop"), panel = $("#modalPanel");
+  let modalOpen = false;
+
+  const openModal = () => {
+    modalOpen = true;
+    modal.classList.remove("hidden"); modal.classList.add("flex");
+    document.body.style.overflow = "hidden";
+    lenis && lenis.stop();
+    gsap.fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: 0.5 });
+    gsap.fromTo(panel, { y: 60, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.85, ease: "power3.out" });
+    gsap.fromTo("#modalPanel .m-item", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out", stagger: 0.06, delay: 0.18 });
+    $("#closeMenuBtn").focus();
+  };
+  const closeModal = () => {
+    if (!modalOpen) return;
+    modalOpen = false;
+    gsap.to(panel, { y: 40, opacity: 0, duration: 0.4, ease: "power2.in" });
+    gsap.to(backdrop, {
+      opacity: 0, duration: 0.4,
+      onComplete: () => {
+        modal.classList.add("hidden"); modal.classList.remove("flex");
+        document.body.style.overflow = "";
+        lenis && lenis.start();
+      }
+    });
+  };
+  $("#openMenuBtn").addEventListener("click", openModal);
+  $("#closeMenuBtn").addEventListener("click", closeModal);
+  backdrop.addEventListener("click", closeModal);
+  $("#modalReserve").addEventListener("click", closeModal);
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (modalOpen) closeModal();
+    if (mobileOpen) closeMobileMenu();
+  });
+
+  /* ------------------------------------------------ 9. MOBILE MENU */
+  const mm = $("#mobileMenu");
+  let mobileOpen = false;
+  const openMobileMenu = () => {
+    mobileOpen = true;
+    mm.classList.remove("hidden"); mm.classList.add("flex");
+    document.body.style.overflow = "hidden"; lenis && lenis.stop();
+    gsap.fromTo(mm, { opacity: 0 }, { opacity: 1, duration: 0.4 });
+    gsap.fromTo("#mmLinks > *", { y: 45, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out", stagger: 0.08, delay: 0.1 });
+  };
+  const closeMobileMenu = () => {
+    if (!mobileOpen) return;
+    mobileOpen = false;
+    gsap.to(mm, { opacity: 0, duration: 0.3, onComplete: () => { mm.classList.add("hidden"); mm.classList.remove("flex"); mm.style.opacity = ""; } });
+    document.body.style.overflow = ""; lenis && lenis.start();
+  };
+  $("#hamburger").addEventListener("click", openMobileMenu);
+  $("#mmClose").addEventListener("click", closeMobileMenu);
+
+  /* ------------------------------------------------ 10. ANCHOR NAVIGATION */
+  document.querySelectorAll("[data-scroll]").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      closeMobileMenu();
+      if (modalOpen) closeModal();
+      const href = a.getAttribute("href");
+      if (href === "#top") { lenis ? lenis.scrollTo(0, { duration: 1.6 }) : window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+      setTimeout(() => goTo(href), mobileOpen || modalOpen ? 250 : 0);
+    });
+  });
+  $("#toTop").addEventListener("click", () => {
+    lenis ? lenis.scrollTo(0, { duration: 1.8 }) : window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  /* ------------------------------------------------ 11. TESTIMONIAL CAROUSEL */
+  const quotes = [
+    { text: "“The wagyu alone justifies the pilgrimage — yet it is the room's hush, broken only by the whisper of the ember kitchen, that truly lingers.”", name: "Elena Marchetti", role: "La Cucina Italiana" },
+    { text: "“Basilico does not serve dinner; it stages it. Course by course, Thorne builds a quiet, compelling argument for restraint.”", name: "Julian Baker", role: "Michelin Guide" },
+    { text: "“The most confident cooking in Milan right now — a seven-act tasting menu that whispers, and is heard all the louder for it.”", name: "Sofia Lindqvist", role: "Condé Nast Traveller" }
+  ];
+  let qi = 0, qTimer = null;
+  const qEls = { t: $("#qText"), n: $("#qName"), r: $("#qRole"), c: $("#qCount") };
+  const dots = document.querySelectorAll(".q-dot");
+
+  const paintDots = () => dots.forEach((d, i) => d.classList.toggle("on", i === qi));
+  const renderQuote = (i) => {
+    qEls.t.textContent = quotes[i].text;
+    qEls.n.textContent = quotes[i].name;
+    qEls.r.textContent = quotes[i].role;
+    qEls.c.textContent = String(i + 1).padStart(2, "0");
+    paintDots();
+  };
+  const showQuote = (i) => {
+    if (reduced) { qi = (i + quotes.length) % quotes.length; renderQuote(qi); return; }
+    gsap.timeline()
+      .to([qEls.t, qEls.n, qEls.r], { opacity: 0, y: -16, duration: 0.4, ease: "power2.in", stagger: 0.05 })
+      .add(() => { qi = (i + quotes.length) % quotes.length; renderQuote(qi); })
+      .fromTo([qEls.t, qEls.n, qEls.r], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.07 });
+  };
+  const restartAuto = () => {
+    clearInterval(qTimer);
+    qTimer = setInterval(() => showQuote(qi + 1), 7000);
+  };
+  $("#qNext").addEventListener("click", () => { showQuote(qi + 1); restartAuto(); });
+  $("#qPrev").addEventListener("click", () => { showQuote(qi - 1); restartAuto(); });
+  dots.forEach((d, i) => d.addEventListener("click", () => { showQuote(i); restartAuto(); }));
+  renderQuote(0); restartAuto();
+
+  /* ------------------------------------------------ 12. RESERVATION FORM */
+  const resForm = $("#resForm"), resSuccess = $("#resSuccess"), rError = $("#rError");
+  $("#rDate").min = new Date().toISOString().split("T")[0];
+
+  resForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = $("#rName").value.trim(), date = $("#rDate").value,
+          time = $("#rTime").value, guests = $("#rGuests").value;
+    if (!name || !date || !time || !guests) { rError.classList.remove("hidden"); return; }
+    rError.classList.add("hidden");
+
+    const pretty = new Date(date + "T00:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+    $("#resWho").textContent = name.split(" ")[0];
+    $("#resSummary").textContent = `Your request for a table — ${guests} on ${pretty} at ${time} — has been received. Our maître d' will confirm within the hour.`;
+
+    gsap.to(resForm, {
+      opacity: 0, y: -20, duration: 0.45, ease: "power2.in",
+      onComplete: () => {
+        resForm.classList.add("hidden");
+        resSuccess.classList.remove("hidden");
+        gsap.fromTo(resSuccess, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" });
+      }
+    });
+  });
+  $("#resAgain").addEventListener("click", () => {
+    gsap.to(resSuccess, {
+      opacity: 0, duration: 0.35,
+      onComplete: () => {
+        resSuccess.classList.add("hidden");
+        resForm.reset();
+        resForm.classList.remove("hidden");
+        gsap.fromTo(resForm, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" });
+      }
+    });
+  });
+
+  /* ------------------------------------------------ 13. NEWSLETTER */
+  $("#nlForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!$("#nlEmail").value.includes("@")) return;
+    $("#nlForm").classList.add("hidden");
+    $("#nlDone").classList.remove("hidden");
+    gsap.fromTo("#nlDone", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" });
+  });
+
+  /* ------------------------------------------------ 14. FINAL REFRESH */
+  window.addEventListener("load", () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
